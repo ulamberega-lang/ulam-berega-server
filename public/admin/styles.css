@@ -288,6 +288,20 @@ dialog label.check { display: flex; color: var(--ink); font-size: 1rem; }
   .topbar h1 small { display: none; }
 }
 
+/* ---------- מחשב: התפריט בצד שמאל, פתוח תמיד (בקשת בעל הפרויקט, 22.12.2026) ----------
+   הלשוניות עוברות לעמודה קבועה בצד שמאל בצבע הכותרת, והדף זז ימינה כדי לפנות לה מקום.
+   בטאבלט (701-900) הלשוניות נשארות בכותרת, ובטלפון בתחתית. */
+@media (min-width: 901px) {
+  :root { --side-w: 220px; }
+  body { padding-left: var(--side-w); }
+  .topbar nav { position: fixed; top: 0; bottom: 0; left: 0; width: var(--side-w); z-index: 25; box-sizing: border-box;
+    flex-direction: column; gap: 4px; padding: calc(env(safe-area-inset-top) + 72px) 12px 16px; overflow-y: auto;
+    background: var(--brand); box-shadow: 2px 0 12px rgba(0, 0, 0, .08); }
+  .topbar nav button { width: 100%; justify-content: flex-start; padding: 11px 14px; }
+  .topbar nav .tab-count { margin-inline-start: auto; }
+  .loading-chip, .toasts { left: calc(50% + var(--side-w) / 2); } /* במרכז הדף, לא במרכז החלון */
+}
+
 /* ---------- טלפון: לשוניות בתחתית, טבלאות ככרטיסים ---------- */
 @media (max-width: 700px) {
   .wrap { padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left)); }
